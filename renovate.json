@@ -3,6 +3,10 @@
     "extends": ["github>AtlassianPS/.github:renovate-config"],
     "description": "The site has no releases and no Release Intent check, so updates carry only the dependencies label",
     "labels": ["dependencies"],
+    "html": {
+        "description": "The layouts load jQuery, Bootstrap 4.1 and the popper.js it needs from CDNs, and Renovate reads only popper.js and anchor-js among them. It would move popper.js away from the Bootstrap release it belongs to, and the build check doesn't run the page scripts",
+        "enabled": false
+    },
     "packageRules": [
         {
             "description": "The required build check runs only part of what Renovate updates here: the deploy steps run only on master, update-submodule.yml only when a module is released, and nothing builds the development container. Green checks say nothing about those updates",
