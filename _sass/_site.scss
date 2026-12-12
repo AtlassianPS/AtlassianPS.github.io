@@ -269,13 +269,11 @@ body > .module-page .content {
         color: $site-accent;
     }
 
-    input.searchbox {
-        background: #f8fafc;
-        border: 1px solid #d8e1ee;
-        border-radius: 999px;
-        box-shadow: none;
-        color: $site-ink;
-        font-weight: 500;
+    pagefind-modal-trigger {
+        --pf-background: #f8fafc;
+        --pf-border: #d8e1ee;
+        --pf-border-radius: 999px;
+        display: block;
     }
 }
 
@@ -411,9 +409,72 @@ body > .module-page .content {
     display: grid;
     gap: 0.75rem;
     text-align: left;
+}
 
-    .docs-mobile-search input {
-        margin-bottom: 0;
+pagefind-modal {
+    --pf-text: #{$site-ink};
+    --pf-text-secondary: #{$site-muted};
+    --pf-border: #{$site-border};
+    --pf-border-focus: #{$site-accent};
+    --pf-outline-focus: #{$site-accent};
+    --pf-mark: #{$site-accent};
+    --pf-hover: #{rgba($site-accent, 0.07)};
+    --pf-modal-backdrop: #{rgba($site-ink, 0.45)};
+    --pf-modal-max-width: 640px;
+    --pf-result-title-font-size: 15px;
+    --pf-results-gap: 0;
+
+    // Results are rows, not cards.
+    .pf-results {
+        --pf-border: transparent;
+        --pf-border-focus: transparent;
+        --pf-shadow-sm: none;
+    }
+}
+
+// Pagefind guards its rules with this prefix and resets every `pf-` class with `all: revert`,
+// so layout overrides need the same prefix to apply.
+// If a Pagefind upgrade renames these classes, the results fall back to Pagefind's default look.
+$pagefind-guard: ":is(*, #\\#):is(*, #\\#):is(*, #\\#)";
+
+#{$pagefind-guard} pagefind-modal {
+    .pf-result {
+        gap: 2px;
+        padding: 6px 0;
+
+        + .pf-result {
+            border-top: 1px solid $site-border;
+        }
+    }
+
+    .pf-result-card,
+    .pf-heading-chip {
+        padding: 6px 10px;
+    }
+
+    .pf-result-card:hover,
+    .pf-heading-chip:hover {
+        background: var(--pf-hover);
+    }
+
+    .pf-result-title {
+        font-weight: 600;
+    }
+
+    // Sections of a page hang off one line under its title.
+    .pf-heading-chips {
+        gap: 0;
+        margin-inline-start: 10px;
+        padding-inline-start: 0;
+        border-inline-start: 2px solid $site-border;
+    }
+
+    .pf-heading-chip {
+        border-radius: 0 6px 6px 0;
+    }
+
+    .pf-heading-link::before {
+        content: none;
     }
 }
 

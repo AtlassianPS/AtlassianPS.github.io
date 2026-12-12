@@ -104,8 +104,12 @@ For `AtlassianPS.github.io`, run:
 
 ```bash
 bash .github/scripts/fetch-modules.sh &&
-    bundle exec jekyll build --baseurl ""
+    bundle exec jekyll build --baseurl "" &&
+    npm ci &&
+    npx pagefind --site _site
 ```
+
+The last two commands build the search index; without them, the search box on the built site finds nothing.
 
 ## 📬 Opening the Pull Request
 

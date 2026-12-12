@@ -12,6 +12,7 @@
 !.editorconfig
 !.gitattributes
 !.gitignore
+!.nvmrc
 !.prettierrc.json
 !.spelling
 

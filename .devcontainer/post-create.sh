@@ -16,4 +16,10 @@ fi
 # Module pages come from each module's latest release
 bash .github/scripts/fetch-modules.sh || exit 1
 
+# Search needs an index of the built site.
+# It is built once here; run `npx pagefind --site _site` again to search new content.
+npm ci || exit 1
+bundle exec jekyll build || exit 1
+npx pagefind --site _site || exit 1
+
 bundle exec jekyll serve --force-polling

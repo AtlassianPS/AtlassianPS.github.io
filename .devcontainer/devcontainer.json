@@ -4,7 +4,11 @@
     "name": "AtlassianPS Dev Environment - Jekyll",
     "image": "mcr.microsoft.com/devcontainers/ruby:3.3-bookworm",
     "features": {
-        "ghcr.io/devcontainers-contrib/features/zsh-plugins:0": {}
+        "ghcr.io/devcontainers-contrib/features/zsh-plugins:0": {},
+        // Pagefind builds the search index; the image installs nvm without Node.
+        "ghcr.io/devcontainers/features/node:2": {
+            "version": "lts"
+        }
     },
     "postCreateCommand": ".devcontainer/post-create.sh",
     "customizations": {

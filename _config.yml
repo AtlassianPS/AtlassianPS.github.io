@@ -14,6 +14,8 @@ ga: G-DYC6MWFGCF
 
 # Build settings
 encoding: utf-8
+# Pagefind writes the search index into _site after the build; `jekyll serve` would delete it on every rebuild.
+keep_files: [pagefind]
 
 # other settings
 excerpt_separator: <!--more-->

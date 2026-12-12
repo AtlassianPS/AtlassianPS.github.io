@@ -21,9 +21,13 @@
 {% if doc_title == nil or doc_title == empty %}
     {% assign doc_title = page.name | remove: '.html' | remove: '.md' | replace: '_', ' ' | replace: '-', ' ' %}
 {% endif %}
+{% assign search_title = doc_title %}
+{% if bc_moduleName and bc_moduleName != doc_title %}
+    {% capture search_title %}{{ bc_moduleName }} › {{ doc_title }}{% endcapture %}
+{% endif %}
 
 <!DOCTYPE html>
-<html {{ site.lang | default: "en-US" }}>
+<html lang="{{ site.lang | default: "en-US" }}">
 
 <head>
     <meta charset="utf-8">
@@ -46,7 +50,7 @@
 
     <!-- CSS -->
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.13/css/all.css" integrity="sha384-DNOHZ68U8hZfKXOrtjWvjxusGo9WQnrNx2sqG0tfsghAvtVlRW3tvkXWZh58N9jp" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/docsearch.js/2/docsearch.min.css" />
+    <link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
     <link rel="stylesheet" href="/assets/css/docs.min.css">
     <link rel="stylesheet" href="/assets/css/style.css">
 
@@ -55,6 +59,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js" integrity="sha384-cs/chFZiN24E4KMATLdqdvsezGxaGsi4hLGOzlXwp5UZB1LY//20VyM2taTB4QvJ" crossorigin="anonymous"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.0/js/bootstrap.min.js" integrity="sha384-uefMccjFJAIv6A+rW+L4AHf99KvxDjWSu1z9VI8SKNVmz4sk7buKt/6v9KI65qnm" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js" integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous"></script>
+    <script src="/pagefind/pagefind-component-ui.js" type="module"></script>
     <script src="/assets/javascript/jquery.toc.min.js"></script>
     <script src="/assets/javascript/theme.js"></script>
 </head>
@@ -73,13 +78,13 @@
                     <a href="/" class="btn btn-default d-none d-lg-block"><i class="fas fa-home"></i></a>
                     <a href="/docs" class="btn btn-default">Documentation</a>
                 {% if bc_moduleName %}
-                    <a href="/docs/{{ bc_moduleName }}" class="btn btn-default" data-algolia="lvl0">{{ bc_moduleName }}</a>
+                    <a href="/docs/{{ bc_moduleName }}" class="btn btn-default">{{ bc_moduleName }}</a>
                 {% endif %}
                 {% if bc_groupName %}
                     {% if bc_groupName == "About" %}
-                        <a href="/docs/{{ bc_moduleName }}" class="btn btn-default" data-algolia="lvl1">{{ bc_groupName }}</a>
+                        <a href="/docs/{{ bc_moduleName }}" class="btn btn-default">{{ bc_groupName }}</a>
                     {% else %}
-                        <a href="/docs/{{ bc_moduleName }}/{{ cl_groupName }}" class="btn btn-default" data-algolia="lvl1">{{ bc_groupName }}</a>
+                        <a href="/docs/{{ bc_moduleName }}/{{ cl_groupName }}" class="btn btn-default">{{ bc_groupName }}</a>
                     {% endif %}
                 {% endif %}
                 {% capture pageTitleDowncase %}{{ doc_title | slugify }}{% endcapture %}
@@ -111,7 +116,7 @@
 
             </div>
 
-            <section class="col-12 docs-content-col content">
+            <section class="col-12 docs-content-col content" data-pagefind-body data-pagefind-meta="title:{{ search_title | escape }}">
 
                 {{ content }}
 
