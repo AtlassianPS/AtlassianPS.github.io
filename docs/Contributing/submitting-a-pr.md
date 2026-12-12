@@ -103,12 +103,13 @@ Invoke-Build -Task Build, Test
 For `AtlassianPS.github.io`, run:
 
 ```bash
-bundle exec jekyll build --baseurl ""
-npm ci
-npx pagefind --site _site
+bash .github/scripts/fetch-modules.sh &&
+    bundle exec jekyll build --baseurl "" &&
+    npm ci &&
+    npx pagefind --site _site
 ```
 
-The second and third commands build the search index; without them, the search box on the built site finds nothing.
+The last two commands build the search index; without them, the search box on the built site finds nothing.
 
 ## 📬 Opening the Pull Request
 

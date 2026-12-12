@@ -9,13 +9,13 @@
     },
     "packageRules": [
         {
-            "description": "The required build check runs only part of what Renovate updates here: the deploy steps run only on master, update-submodule.yml only when a module is released, and nothing builds the development container. Green checks say nothing about those updates",
+            "description": "The required build check runs only part of what Renovate updates here: the deploy steps run only on master, and nothing builds the development container. Green checks say nothing about those updates",
             "matchPackageNames": ["*"],
             "automerge": false
         },
         {
-            "description": "The build check runs these actions on every pull request, so green checks show whether their updates work. actions/checkout also runs in update-submodule.yml, so it waits",
-            "matchPackageNames": ["ruby/setup-ruby", "actions/configure-pages"],
+            "description": "The build check runs these actions on every pull request, so green checks show whether their updates work",
+            "matchPackageNames": ["actions/checkout", "ruby/setup-ruby", "actions/configure-pages"],
             "automerge": true
         }
     ]

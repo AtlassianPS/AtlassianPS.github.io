@@ -13,4 +13,7 @@ if [ -f Gemfile ]; then
   bundle install
 fi
 
+# Module pages come from each module's latest release
+bash .github/scripts/fetch-modules.sh || exit 1
+
 bundle exec jekyll serve --force-polling
