@@ -47,11 +47,22 @@ clone_module() {
     rm -rf "$target/.git"
 }
 
+# Clones made by this script have no .git, so a .git here is a former submodule checkout that may hold work.
+for checkout in "$modules_dir"/*/.git; do
+    if [[ -e "$checkout" ]]; then
+        printf 'error: %s is a Git checkout. Move it out of modules/ and run this script again.\n' "${checkout%/.git}" >&2
+        exit 1
+    fi
+done
+
 rm -rf "$modules_dir"
 mkdir -p "$modules_dir"
 
 for module in "${active_modules[@]}"; do
-    tag="$(latest_release_tag "$module")"
+    if ! tag="$(latest_release_tag "$module")"; then
+        printf 'error: cannot find the latest release of %s.\n' "$module" >&2
+        exit 1
+    fi
     clone_module "$module" "$tag"
 done
 

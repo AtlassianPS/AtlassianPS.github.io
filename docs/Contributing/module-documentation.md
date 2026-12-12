@@ -12,9 +12,9 @@ Each build runs `.github/scripts/fetch-modules.sh`, which clones every active mo
 Drafts and prereleases are skipped, so the pages match the package users get from `Install-Module`.
 Archived modules are cloned from their default branch, which can no longer change.
 
-The Pages workflow builds the site on every push to `master`, once a day, and on manual dispatch.
-A module release therefore appears on the website within a day.
-To publish it sooner, run the "Deploy Jekyll to Pages" workflow by hand.
+The Pages workflow builds and deploys the site on every push to `master`, on a daily schedule, and on manual dispatch.
+A module release appears on the website with the next deployment.
+To publish it sooner, run the "Deploy Jekyll to Pages" workflow on `master` by hand.
 
 ## Changing module documentation
 
