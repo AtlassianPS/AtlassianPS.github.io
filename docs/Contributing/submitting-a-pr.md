@@ -103,8 +103,8 @@ Invoke-Build -Task Build, Test
 For `AtlassianPS.github.io`, run:
 
 ```bash
-bash .github/scripts/fetch-modules.sh
-bundle exec jekyll build --baseurl ""
+bash .github/scripts/fetch-modules.sh &&
+    bundle exec jekyll build --baseurl ""
 ```
 
 ## 📬 Opening the Pull Request

@@ -29,8 +29,8 @@ If it is useful before a release, publish it under a clearly labeled preview loc
 Run the fetch script before you build or serve the site:
 
 ```bash
-bash .github/scripts/fetch-modules.sh
-bundle exec jekyll build --baseurl ""
+bash .github/scripts/fetch-modules.sh &&
+    bundle exec jekyll build --baseurl ""
 ```
 
 The development container runs the script when it is created.
