@@ -14,7 +14,7 @@
 <nav class="bd-links docs-desktop-nav d-overflow" id="bd-docs-search">
     <ul class="nav bd-sidenav bd-search">
         <li class="menu-item search">
-            <input type="search" class="form-control searchbox" id="search-input" placeholder="Search..." aria-label="Search documentation" autocomplete="off">
+            <pagefind-modal-trigger placeholder="Search..."></pagefind-modal-trigger>
         </li>
     </ul>
 </nav>
@@ -94,7 +94,7 @@
 </nav>
 <nav class="docs-mobile-nav" id="small-nav" aria-label="Documentation navigation">
     <div class="docs-mobile-search">
-        <input type="search" class="form-control searchbox" id="search-input-small" placeholder="Search documentation" aria-label="Search documentation" autocomplete="off">
+        <pagefind-modal-trigger placeholder="Search documentation" hide-shortcut></pagefind-modal-trigger>
     </div>
 
     <details class="docs-mobile-menu">
@@ -175,16 +175,4 @@
     </details>
 </nav>
 
-<script type="text/javascript" src="https://cdn.jsdelivr.net/docsearch.js/2/docsearch.min.js"></script>
-<script type="text/javascript">
-['#search-input', '#search-input-small'].forEach(function (selector) {
-    if (document.querySelector(selector)) {
-        docsearch({
-            apiKey: '50f1199d6c47bdb6fe668f3b569453f0',
-            indexName: 'atlassianps',
-            inputSelector: selector,
-            debug: false
-        });
-    }
-});
-</script>
+<pagefind-modal></pagefind-modal>

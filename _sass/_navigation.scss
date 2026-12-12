@@ -401,39 +401,6 @@ header.site-header {
             //     }
             // }
         }
-        li.search {
-            margin-left: 20px;
-            @media screen and (max-width: 1140px) {
-                display: block;
-                margin-left: 0;
-                .algolia-autocomplete {
-                    margin: 0px;
-                    display: flex !important;
-                    input {
-                        width: 100%;
-                        margin: 10px 20px;
-                    }
-                }
-            }
-            .doc-nav & {
-                display: block;
-                margin-left: 0;
-                .algolia-autocomplete {
-                    margin: 0px;
-                    display: flex !important;
-                    input {
-                        width: 100%;
-                        margin: 10px 20px;
-                    }
-                }
-            }
-            .ds-dropdown-menu {
-                line-height: 35px;
-            }
-            .algolia-docsearch-footer {
-                display: none;
-            }
-        }
         input {
             height: 40px;
             margin: 15px 0;
