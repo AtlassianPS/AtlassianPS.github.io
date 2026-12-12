@@ -12,12 +12,12 @@
 !.editorconfig
 !.gitattributes
 !.gitignore
-!.gitmodules
 !.prettierrc.json
 !.spelling
 
 # Ignore build files
 _site
+/modules/
 node_modules
 vendor
 

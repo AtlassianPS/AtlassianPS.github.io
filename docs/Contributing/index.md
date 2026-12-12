@@ -114,10 +114,10 @@ Please follow [Our Guidelines](our-guidelines.html) when contributing code or do
 
 ## 📚 Module Documentation Publishing
 
-The website publishes module documentation from Git submodules.
-The main `/docs/<Module>/` pages should match the latest released module package, not unreleased branch content.
+The website builds module documentation from each module's latest release.
+The main `/docs/<Module>/` pages match the latest released module package, not unreleased branch content.
 
-See [Module Documentation Publishing](module-documentation.html) for the submodule policy and docs-only exception rules.
+See [Module Documentation Publishing](module-documentation.html) for how module pages reach the website.
 
 ## 📚 Useful Material
 
