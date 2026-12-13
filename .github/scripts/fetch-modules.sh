@@ -9,12 +9,6 @@ active_modules=(
     "JiraPS"
 )
 
-# Archived repositories are read-only, so their default branch cannot change.
-archived_modules=(
-    "BitbucketPS"
-    "HipChatPS"
-)
-
 modules_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/modules"
 
 # The release workflow creates the tag before it publishes the module,
@@ -30,20 +24,15 @@ latest_release_tag() {
     fi | ruby -rjson -e 'puts JSON.parse($stdin.read).fetch("tag_name")'
 }
 
-# Clones the given tag, or the default branch when no tag is given.
 clone_module() {
     local module="$1"
-    local tag="${2:-}"
+    local tag="$2"
     local url="https://github.com/AtlassianPS/$module.git"
     local target="$modules_dir/$module"
 
-    if [[ -n "$tag" ]]; then
-        git -c advice.detachedHead=false clone --quiet --depth 1 --branch "$tag" "$url" "$target"
-    else
-        git -c advice.detachedHead=false clone --quiet --depth 1 "$url" "$target"
-    fi
+    git -c advice.detachedHead=false clone --quiet --depth 1 --branch "$tag" "$url" "$target"
 
-    printf '%s: %s at %s\n' "$module" "${tag:-default branch}" "$(git -C "$target" rev-parse --short HEAD)"
+    printf '%s: %s at %s\n' "$module" "$tag" "$(git -C "$target" rev-parse --short HEAD)"
     rm -rf "$target/.git"
 }
 
@@ -64,8 +53,4 @@ for module in "${active_modules[@]}"; do
         exit 1
     fi
     clone_module "$module" "$tag"
-done
-
-for module in "${archived_modules[@]}"; do
-    clone_module "$module"
 done

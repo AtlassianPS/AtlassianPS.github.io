@@ -7,10 +7,10 @@ The public documentation under `/docs/<Module>/` describes the module version us
 
 ## Release-aligned documentation
 
-The website does not store module documentation.
+The website does not store the documentation of active modules.
 Each build runs `.github/scripts/fetch-modules.sh`, which clones every active module at its latest GitHub release into `modules/`.
 Drafts and prereleases are skipped, so the pages match the package users get from `Install-Module`.
-Archived modules are cloned from their default branch, which can no longer change.
+The pages of archived modules are copies in `pages/`, because their repositories can no longer change.
 
 The Pages workflow builds and deploys the site on every push to `master`, on a daily schedule, and on manual dispatch.
 A module release appears on the website with the next deployment.
