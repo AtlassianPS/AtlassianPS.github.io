@@ -16,6 +16,16 @@ ga: G-DYC6MWFGCF
 encoding: utf-8
 # Pagefind writes the search index into _site after the build; `jekyll serve` would delete it on every rebuild.
 keep_files: [pagefind]
+# The custom domain is set in the repository's Pages settings.
+exclude: [CNAME]
+
+sass:
+  style: compressed
+  sourcemap: never
+
+# Embed gists with JavaScript only; a noscript copy would fetch each gist from the GitHub API during the build.
+gist:
+  noscript: false
 
 # other settings
 excerpt_separator: <!--more-->
