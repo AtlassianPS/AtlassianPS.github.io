@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
 
-# Use Ruby 3.3 for Jekyll
+# Use Ruby 4.0 for Jekyll
 
 # Install the version of Bundler specified in the Gemfile.lock
 if [ -f Gemfile.lock ] && grep "BUNDLED WITH" Gemfile.lock > /dev/null; then
