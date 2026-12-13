@@ -1,5 +1,5 @@
 ---
-# README.md of the archived AtlassianPS/HipChatPS repository, which can no longer change.
+# README.md of the archived AtlassianPS/HipChatPS repository, without its link to releases, which do not exist.
 layout: module
 permalink: /module/HipchatPS/
 ---
@@ -12,7 +12,7 @@ permalink: /module/HipchatPS/
 AtlassianPS retired HipChatPS on 7 October 2026. This module is no longer maintained or supported.
 No further releases, bug fixes, or security updates are planned, and this repository no longer accepts issues or pull requests.
 
-The source, existing issues, and documentation remain available for historical reference.
+The [source][Source Code], existing issues, and documentation remain available for historical reference.
 You can fork the repository to continue development independently.
 The usage instructions below describe the historical module and may not work with current services.
 
@@ -47,12 +47,11 @@ Attempt to send a message to a room named "My Room" coloured green. Will retry 5
 ## Acknowledgments
 
 * Thanks to [@markwragg] for getting this module on it's feet
-* Thanks to everyone ([Our Contributors](https://atlassianps.org/#people)) that helped with this module
+* Thanks to everyone ([Our Contributors](https://github.com/AtlassianPS/HipChatPS/graphs/contributors)) that helped with this module
 
 ## Useful links
 
 * [Source Code]
-* [Latest Release]
 
 ## Disclaimer
 
@@ -62,7 +61,6 @@ Hopefully this is obvious, but:
 
 <!-- reference-style links -->
   [Source Code]: https://github.com/AtlassianPS/HipchatPS
-  [Latest Release]: https://github.com/AtlassianPS/HipchatPS/releases/latest
   [@markwragg]: https://github.com/markwragg
   [MIT license]: https://github.com/AtlassianPS/HipchatPS/blob/master/LICENSE
 
