@@ -1,0 +1,8 @@
+{% comment %} The released-doc redirects also live below /docs/<module>/commands/; `hide` keeps them out of the list. {% endcomment -%}
+{% assign commands = site.html_pages | where_exp: "p", "p.url contains page.url and p.url != page.url and p.hide != true" | sort_natural: "title" -%}
+{% capture nounPrefix %}-{{ include.prefix }}{% endcapture -%}
+| Exported command | Documentation |
+|---|---|
+{% for p in commands -%}
+| `{{ p.title | replace_first: "-", nounPrefix }}` | [{{ p.title }}]({{ p.url }}) |
+{% endfor %}
