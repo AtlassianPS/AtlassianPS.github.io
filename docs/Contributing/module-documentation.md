@@ -24,6 +24,18 @@ It reaches the website with the module's next release.
 Documentation that describes unreleased behavior must not appear under `/docs/<Module>/`.
 If it is useful before a release, publish it under a clearly labeled preview location that says it may not match the latest PowerShell Gallery package.
 
+## Listing the commands of a module
+
+The page `/docs/<Module>/commands/` does not need a handwritten list of commands.
+This line in its Markdown source adds a table of all command pages below that address:
+
+```liquid
+{% raw %}{% include commandIndex.html prefix="Confluence" %}{% endraw %}
+```
+
+`prefix` is the module's `DefaultCommandPrefix`.
+Leave it out if the module has none.
+
 ## Building locally
 
 Run the fetch script before you build or serve the site:
